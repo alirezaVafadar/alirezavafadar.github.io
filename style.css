@@ -403,3 +403,9 @@ h2.brand-title>.brand-name{color:inherit}
  .event-credit .role-name,.event-credit h3,.event-credit h4,.credit-copy p {color:#222;}
  .event-mark {display:none;}
 }
+
+/* International expansion milestone */
+.kavosh-expansion{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(24px,4vw,60px);align-items:center;border-top:1px solid var(--rule);margin-top:42px;padding-block:36px 0}
+.expansion-copy .eyebrow{margin:0 0 12px}.expansion-copy h3{font-size:clamp(29px,3.2vw,46px);margin:0 0 14px;line-height:1.13;letter-spacing:-.055em}.expansion-copy p:not(.eyebrow){font-size:17px;color:#454a42;line-height:1.58;margin:0;max-width:47ch}.expansion-photo{margin:0;min-width:0}.expansion-photo>a{display:block;cursor:zoom-in}.expansion-photo img{width:100%;height:auto;display:block;border-radius:2px}.expansion-photo figcaption{font-size:12px;color:var(--gray);margin-top:8px;line-height:1.5}
+@media(max-width:760px){.kavosh-expansion{grid-template-columns:1fr;gap:18px;margin-top:30px;padding-top:26px}.expansion-copy p:not(.eyebrow){font-size:16px}.expansion-photo figcaption{font-size:11px}}
+@media print{.kavosh-expansion{display:block;margin:12pt 0;padding-top:8pt;break-inside:avoid}.expansion-photo{display:none}.expansion-copy h3{font-size:18pt}.expansion-copy p:not(.eyebrow){font-size:10pt}}
