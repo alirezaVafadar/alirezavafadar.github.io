@@ -95,6 +95,7 @@
 @media(max-width:800px){.process .process-steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.process .process-steps .step{min-height:132px;padding:16px}.hero-flow{gap:5px}}
 @media(max-width:500px){.hero-flow{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.hero-flow svg{display:none}.hero-flow span{font-size:13px;text-align:left;padding:8px 10px}.hero-flow span::before{display:inline-block;min-width:20px;color:#ff8058;font-family:var(--mono);font-size:10px}.hero-flow span:nth-of-type(1)::before{content:"01"}.hero-flow span:nth-of-type(2)::before{content:"02"}.hero-flow span:nth-of-type(3)::before{content:"03"}.hero-flow span:nth-of-type(4)::before{content:"04"}.process .process-steps .step{min-height:131px;padding:13px;gap:8px}.process .step h3{font-size:18px}.process .step p{font-size:12px}.contact-box .inquiry-actions{grid-template-columns:1fr}.contact-box .copy-inquiry{min-height:42px}}
 </style>
+<style>.direct-contact .btn{margin-top:8px;width:100%;display:flex;justify-content:space-between;align-items:center;min-height:50px}.direct-contact .email-address{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:9px;margin:15px 0;padding-bottom:16px;border-bottom:1px solid #51564c;font-size:14px}.direct-contact .email-address a{color:#f2ded5;overflow-wrap:anywhere}.direct-contact .direct-linkedin{display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:600;text-decoration:none;font-size:14px;color:#f2ded5}.direct-contact .direct-linkedin:hover{text-decoration:underline}.direct-contact .contact-status{min-height:0;margin-bottom:0}.direct-contact .contact-status:empty{display:none}</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -175,14 +176,7 @@
 <section class="contact dark" id="contact"><div class="wrap">
 <div class="contact-grid">
 <div><h2>What could we automate for you?</h2><p class="lead">Tell me what you want to automate. Let’s find the right first step.</p></div>
-<div class="contact-box"><h3>Tell me about your business.</h3><p>Tell me what you need, then send your inquiry by email.</p>
-<form id="inquiry" action="mailto:ali@hq.kavosh.ai" method="get" enctype="text/plain">
-<label for="business">Your name or business</label><input id="business" name="business" autocomplete="organization" placeholder="e.g. North Shore Dental or Alex">
-<label for="interest">Interested in</label><select id="interest" name="interest"><option>Free consultation</option><option>Business AI assessment</option><option>One-workflow pilot</option><option>Custom AI system or website</option><option>AI receptionist</option><option>AI education / workshop</option><option>Other</option></select>
-<label for="task">One task you'd like to improve</label><textarea id="task" name="task" rows="3" placeholder="e.g. Our staff spend hours responding to inquiries"></textarea>
-<div class="inquiry-actions"><button class="btn btn-mint" type="submit">Open email to send <svg fill="none" stroke="currentColor" stroke-width="1.8"><use href="#i-arrow"/></svg></button><button class="copy-inquiry" id="copy-inquiry" type="button">Copy inquiry</button></div><p class="contact-status" id="contact-status" role="status" aria-live="polite"></p><textarea hidden readonly class="message-preview" id="message-preview" aria-label="Inquiry text to copy"></textarea></form>
-<p class="small">No account required. Nothing is submitted or stored on this website. You send the message from your own email app.</p><div class="contact-direct"><a class="direct-email" href="mailto:ali@hq.kavosh.ai?subject=AI%20automation%20consultation">ali@hq.kavosh.ai</a><a href="https://www.linkedin.com/in/alirezavafadar/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></div>
-</div></div>
+<div class="contact-box direct-contact"><h3>Let’s talk.</h3><p>Tell me what you’d like to improve, and we can arrange a free consultation.</p><a id="contact-email" class="btn btn-mint" href="mailto:ali@hq.kavosh.ai?subject=AI%20automation%20consultation">Email Ali <svg fill="none" stroke="currentColor" stroke-width="1.8"><use href="#i-arrow"/></svg></a><div class="email-address"><a href="mailto:ali@hq.kavosh.ai">ali@hq.kavosh.ai</a><button class="copy-inquiry" id="copy-email" type="button">Copy address</button></div><a class="direct-linkedin" href="https://www.linkedin.com/in/alirezavafadar/" target="_blank" rel="noopener noreferrer">Connect on LinkedIn <span aria-hidden="true">↗</span></a><p class="contact-status" id="contact-status" role="status" aria-live="polite"></p></div></div>
 <footer class="footer"><span>© 2026 Alireza Vafadar · Independent AI consulting</span><span><a href="../">Main portfolio</a> &nbsp; / &nbsp; <a href="#main">Back to top</a></span><p class="disclaimer">Training is offered through Kavosh AI &amp; Robotics Academy. Third-party product names are used descriptively; this service is independent and does not imply endorsement by OpenAI or other software providers.</p></footer>
 </div></section>
 </main>
@@ -210,15 +204,8 @@ Object.entries(config).forEach(([id,c])=>{
 });
 $('calc-reset').addEventListener('click',()=>{Object.entries(config).forEach(([id,c])=>{$(id).value=c.value;$(id+'N').value=c.value;});update();});
 update();
-document.querySelectorAll('[data-interest]').forEach(a=>a.addEventListener('click',()=>{const interest=a.dataset.interest;if(Array.from($('interest').options).some(o=>o.text===interest))$('interest').value=interest;}));
-function prepareInquiry(){
- const business=$('business').value.trim(),interest=$('interest').value,task=$('task').value.trim();
- const subject='AI automation inquiry: '+interest;
- const body=['Hi Ali,','','I am interested in '+interest+'.',business?'Name / business: '+business:'',task?'Task I would like to improve: '+task:'','','Could we discuss next steps?','Thank you!'].join('\n').replace(/\n{3,}/g,'\n\n');
- return {subject,body,href:'mailto:ali@hq.kavosh.ai?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body)};
-}
-$('inquiry').addEventListener('submit',e=>{e.preventDefault();const m=prepareInquiry();$('contact-status').textContent='Your email app will open. Review and send the message there. If it does not open, choose Copy inquiry.';window.location.href=m.href;});
-$('copy-inquiry').addEventListener('click',async()=>{const m=prepareInquiry(),value='To: ali@hq.kavosh.ai\nSubject: '+m.subject+'\n\n'+m.body;try{await navigator.clipboard.writeText(value);$('message-preview').hidden=true;$('contact-status').textContent='Inquiry copied. Paste it into your email app and send it to Ali.';}catch{const field=$('message-preview');field.hidden=false;field.value=value;field.focus();field.select();$('contact-status').textContent='Select and copy the inquiry below, then send it from your email app.';}});
+document.querySelectorAll('[data-interest]').forEach(a=>a.addEventListener('click',()=>{const interest=a.dataset.interest;if(!interest)return;$('contact-email').href='mailto:ali@hq.kavosh.ai?subject='+encodeURIComponent('AI automation inquiry: '+interest);}));
+$('copy-email').addEventListener('click',async()=>{try{await navigator.clipboard.writeText('ali@hq.kavosh.ai');$('contact-status').textContent='Email address copied.';}catch{$('contact-status').textContent='Please copy the visible email address above.';}});
 })();
 
 </script>
